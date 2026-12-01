@@ -11,12 +11,12 @@ requires-python = ">=3.11"
 # rebuild months from now must resolve to the same tree. Transitive
 # dependencies are pinned in requirements.txt / requirements-dev.txt.
 dependencies = [
-    "fastapi==0.142.2",
-    "uvicorn==0.54.0",
+    "fastapi==0.165.0",
+    "uvicorn==0.55.0",
     # Price data source per ARCHITECTURE.md §2; pandas is used directly
     # by sentinel_core (returns/covariance work on DataFrames).
-    "pandas==3.0.6",
-    "yfinance==1.7.0",
+    "pandas==3.1.1",
+    "yfinance==1.8.0",
     # First consumer-shared scientific dependency: SLSQP for the
     # max-Sharpe optimizer (KNOWLEDGE_EXTRACTION §11) and norm.pdf/ppf
     # for the parametric CVaR (§4).
@@ -32,22 +32,22 @@ dependencies = [
     "requests==2.34.2",
     # Required by FastAPI/Starlette to parse multipart/form-data bodies
     # (POST /portfolio/upload, API_CONTRACT §2.12a).
-    "python-multipart==0.0.32",
+    "python-multipart==0.0.34",
     # PDF generation for POST /reports/risk-summary. Chosen over WeasyPrint
     # (HTML/CSS -> PDF, would let us reuse frontend styling) because
     # WeasyPrint needs system libraries (Pango/Cairo/GDK) that Render's
     # Python runtime doesn't provide without a Dockerfile — reportlab is
     # pure Python, zero system dependencies, and fits the existing
     # buildpack deploy (render.yaml/railway.json, ARCHITECTURE §8).
-    "reportlab==5.0.1",
+    "reportlab==5.1.2",
 ]
 
 [project.optional-dependencies]
 dev = [
-    "pytest==9.1.1",
-    "httpx==0.28.1",
-    "ruff==0.16.10",
-    "black==26.10.0",
+    "pytest==9.2.0",
+    "httpx==0.29.0",
+    "ruff==0.17.6",
+    "black==26.10.1",
 ]
 
 [tool.setuptools.packages.find]
